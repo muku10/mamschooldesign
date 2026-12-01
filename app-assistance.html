@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Help for installing and signing in to the SchoolDeeds parent app for Max Arthur Macauliffe Public School." />
+    <title>App Assistance | Max Arthur Macauliffe Public School</title>
+    <link rel="stylesheet" href="./inner-pages.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-navy: #071f3d;
+        --color-gold: #c28f1e;
+        --color-gold-light: #e0ba63;
+        --color-cream: #f8f4e9;
+        --font-poppins: "Poppins:Regular", sans-serif;
+      }
+    </style>
+    <style>
+      .assistance-hero {
+        height: clamp(190px, 21vw, 320px);
+        box-shadow: none;
+      }
+      .assistance-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 390px);
+        align-items: center;
+        gap: clamp(28px, 5vw, 76px);
+        width: min(calc(100% - 108px), 1224px);
+        margin: 56px auto 0;
+        padding-bottom: 88px;
+      }
+      .assistance-copy {
+        color: #222;
+        font-family: "Roboto:Regular", Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.65;
+      }
+      .assistance-copy h2 {
+        margin: 0 0 10px;
+        color: #17365f;
+        font-family: "Poppins:Regular", sans-serif;
+        font-size: 26px;
+        font-weight: 400;
+        line-height: 1.3;
+      }
+      .assistance-copy h3 {
+        margin: 0 0 12px;
+        color: #bd8515;
+        font-family: "Poppins:Medium", sans-serif;
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.45;
+      }
+      .assistance-copy ol {
+        margin: 0;
+        padding-left: 18px;
+      }
+      .assistance-copy p {
+        margin: 22px 0 0;
+      }
+      .assistance-copy strong {
+        color: #252525;
+        font-family: "Roboto:Medium", Arial, sans-serif;
+      }
+      .assistance-copy a {
+        color: #c28f1e;
+        font-family: "Roboto:Medium", Arial, sans-serif;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .app-preview {
+        position: relative;
+        display: flex;
+        min-height: 340px;
+        align-items: center;
+        justify-content: center;
+        isolation: isolate;
+      }
+      .app-phone {
+        position: relative;
+        width: 180px;
+        height: 330px;
+        padding: 8px;
+        border: 5px solid #171717;
+        border-radius: 30px;
+        background: #fff;
+        box-shadow: 0 14px 26px rgb(0 0 0 / .2);
+      }
+      .app-phone::before {
+        position: absolute;
+        z-index: 2;
+        top: 5px;
+        left: 50%;
+        width: 54px;
+        height: 12px;
+        border-radius: 0 0 10px 10px;
+        background: #171717;
+        content: "";
+        transform: translateX(-50%);
+      }
+      .app-screen {
+        height: 100%;
+        overflow: hidden;
+        border-radius: 19px;
+        background: #f5f6f9;
+      }
+      .app-status {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 10px 7px;
+        color: #1b2532;
+        font-size: 8px;
+        font-weight: 600;
+      }
+      .app-school {
+        padding: 7px 10px;
+        background: white;
+        color: #263248;
+        font-size: 8px;
+        font-weight: 600;
+      }
+      .app-welcome {
+        padding: 14px 11px 12px;
+        background: #e52824;
+        color: white;
+      }
+      .app-welcome small,
+      .app-welcome strong {
+        display: block;
+      }
+      .app-welcome small { font-size: 7px; opacity: .8; }
+      .app-welcome strong { margin-top: 5px; font-size: 12px; }
+      .app-card {
+        margin: 9px;
+        padding: 10px;
+        border-radius: 9px;
+        background: white;
+        box-shadow: 0 2px 6px rgb(21 38 62 / .08);
+        color: #334054;
+      }
+      .app-card-label {
+        display: block;
+        font-size: 7px;
+        font-weight: 600;
+      }
+      .app-lesson {
+        margin-top: 8px;
+        padding: 10px 8px;
+        border-radius: 7px;
+        background: linear-gradient(120deg, #ed302a, #fa773d);
+        color: white;
+      }
+      .app-lesson small,
+      .app-lesson strong { display: block; }
+      .app-lesson small { font-size: 6px; opacity: .8; }
+      .app-lesson strong { margin-top: 4px; font-size: 9px; }
+      .app-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        margin-top: 8px;
+      }
+      .app-stats span {
+        min-height: 31px;
+        padding: 5px 3px;
+        border-radius: 5px;
+        background: #46c97d;
+        color: white;
+        font-size: 6px;
+        text-align: center;
+      }
+      .app-stats span:nth-child(3n + 1) { background: #ff8a24; }
+      .app-stats span:nth-child(3n + 2) { background: #6951e8; }
+      .app-stats strong {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 10px;
+      }
+      .app-overlay-card {
+        position: absolute;
+        z-index: 3;
+        right: 0;
+        bottom: 56px;
+        width: 180px;
+        padding: 14px;
+        border-radius: 13px;
+        background: white;
+        box-shadow: 0 9px 22px rgb(0 0 0 / .2);
+        color: #28354a;
+      }
+      .app-overlay-card > strong {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 10px;
+      }
+      .app-overlay-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+      }
+      .app-overlay-grid span {
+        display: grid;
+        min-height: 42px;
+        place-content: center;
+        border-radius: 6px;
+        background: #ff8a24;
+        color: white;
+        font-size: 6px;
+        text-align: center;
+      }
+      .app-overlay-grid span:nth-child(3n + 2) { background: #6951e8; }
+      .app-overlay-grid span:nth-child(3n) { background: #46c97d; }
+      .app-overlay-grid b {
+        display: block;
+        font-size: 11px;
+      }
+      .app-pie-card {
+        position: absolute;
+        z-index: 2;
+        bottom: 50px;
+        left: 0;
+        display: grid;
+        width: 98px;
+        height: 90px;
+        place-items: center;
+        border-radius: 12px;
+        background: white;
+        box-shadow: 0 8px 18px rgb(0 0 0 / .16);
+        color: #435066;
+        font-size: 7px;
+      }
+      .app-pie {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: conic-gradient(#ef4a55 0 28%, #f6c746 28% 52%, #48bd8a 52% 76%, #6679e8 76% 100%);
+      }
+      @media (max-width: 820px) {
+        .assistance-hero { height: 220px; }
+        .assistance-content {
+          grid-template-columns: 1fr;
+          gap: 24px;
+          width: min(calc(100% - 48px), 700px);
+          margin-top: 42px;
+          padding-bottom: 75px;
+        }
+        .app-preview {
+          width: min(100%, 390px);
+          justify-self: center;
+        }
+      }
+      @media (max-width: 520px) {
+        .assistance-content {
+          width: calc(100% - 32px);
+          margin-top: 34px;
+          padding-bottom: 58px;
+        }
+        .assistance-copy { font-size: 13px; }
+        .assistance-copy h2 { font-size: 22px; }
+        .assistance-copy h3 { font-size: 15px; }
+        .app-preview { min-height: 320px; }
+        .app-phone { width: 168px; height: 310px; }
+        .app-overlay-card { right: 0; width: 160px; }
+        .app-pie-card { left: 0; width: 86px; }
+      }
+    </style>
+  </head>
+  <body class="bg-white text-[#111]" data-page="app-assistance">
+    <header id="siteHeader" class="site-header relative z-50 bg-white">
+      <div class="border-b border-black/10">
+        <div class="container-page flex h-11 items-center justify-between text-[11px] lg:text-[13px]">
+          <p class="flex items-center gap-2"><img src="./public/assets/1036f.svg" alt="" class="h-4 w-3" />CBSE Affiliated School · Samrala, Punjab</p>
+          <nav class="desktop-only flex items-center gap-7">
+            <a href="index.html">School profile</a><a href="resume.html">Resume</a>
+            <a href="online-registration.html">Online Registration</a>
+            <a href="contact.html">Alumni Registration Form</a>
+            <a href="mandatory-public-disclosure.html">Mandatory Public Disclosure</a>
+          </nav>
+          <div class="desktop-only hidden items-center gap-3 xl:flex">
+            <a href="#" aria-label="Facebook"><img src="./public/assets/0c804.svg" alt="" class="size-3.5" /></a>
+            <a href="#" aria-label="X"><img src="./public/assets/8f6e1.svg" alt="" class="size-3.5" /></a>
+            <a href="#" aria-label="Instagram"><img src="./public/assets/31449.svg" alt="" class="size-3.5" /></a>
+            <a href="#" aria-label="LinkedIn"><img src="./public/assets/e6657.svg" alt="" class="size-3.5" /></a>
+          </div>
+          <div class="desktop-only flex items-center gap-6">
+            <a class="flex gap-1.5" href="tel:01628263853"><img src="./public/assets/2fc2b.svg" alt="" class="size-4" />01628-263853</a>
+            <a class="flex gap-1.5" href="https://wa.me/918283822326"><img src="./public/assets/c22dd.svg" alt="" class="size-4" />WhatsApp</a>
+            <a class="flex gap-1.5" href="school-erp-software.html">School ERP <img src="./public/assets/587df.svg" alt="" class="size-3" /></a>
+          </div>
+        </div>
+      </div>
+      <div class="header-main container-page flex h-20 items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3 font-['Poppins:SemiBold'] text-sm text-navy md:text-base">
+          <img src="./public/assets/578dd.png" alt="MAM School crest" class="h-16 w-auto" />
+          <span class="hidden sm:block">Max Arthur Macauliffe<br />Public School</span>
+        </a>
+        <nav class="desktop-only flex items-center gap-8 text-[15px] xl:gap-11">
+          <div class="school-menu-home">
+            <button id="schoolMenuButton" class="py-2" aria-expanded="false">School <span>⌄</span></button>
+            <div class="school-dropdown-home">
+              <a href="about.html">About School</a><a href="inspiration.html">Our Inspiration</a>
+              <a href="leader.html">Our Visionary Leader</a><a href="vision.html">Our Vision &amp; Mission</a>
+              <a href="principal.html">Principal Message</a><a href="objectives.html">School Objectives</a>
+              <a href="our-syllabus.html">Our Syllabus</a><a href="admission-rules.html">Admission Rules</a>
+              <a href="app-assistance.html" aria-current="page">App Assistance</a><a href="contact.html">Contact Us</a>
+            </div>
+          </div>
+          <a href="online-registration.html">Admissions</a><a href="our-syllabus.html">Academics</a>
+          <a href="gallery.html">Campus Life</a><a href="objectives.html">Results</a>
+          <a href="mandatory-public-disclosure.html">Notices</a>
+        </nav>
+        <a href="online-registration.html" class="gold-button desktop-only text-white">Apply for admission</a>
+        <button id="menuButton" class="flex size-11 items-center justify-center rounded-full border border-black/15 lg:hidden" aria-label="Open navigation" aria-expanded="false">
+          <span class="text-2xl leading-none">≡</span>
+        </button>
+      </div>
+      <nav id="mobileMenu" class="hidden border-t border-black/10 bg-white px-5 py-5 lg:hidden">
+        <div class="mx-auto grid max-w-xl gap-4 text-center">
+          <a href="index.html">Homepage</a><a href="about.html">About School</a>
+          <a href="inspiration.html">Our Inspiration</a><a href="leader.html">Our Visionary Leader</a>
+          <a href="vision.html">Our Vision &amp; Mission</a><a href="principal.html">Principal Message</a>
+          <a href="objectives.html">School Objectives</a><a href="our-syllabus.html">Our Syllabus</a>
+          <a href="admission-rules.html">Admission Rules</a><a href="app-assistance.html" aria-current="page">App Assistance</a>
+          <a href="gallery.html">Gallery</a><a href="resume.html">Resume</a>
+          <a href="online-registration.html">Online Registration</a>
+          <a href="mandatory-public-disclosure.html">Mandatory Public Disclosure</a>
+          <a href="school-erp-software.html">School ERP Software</a>
+          <a href="online-registration.html" class="gold-button">Apply for admission</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero assistance-hero">
+      <img src="./public/assets/d67f1.png" alt="Students at Max Arthur Macauliffe Public School" />
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <div class="crumb"><a href="index.html">Home</a><span>›</span><strong>App Assistance</strong></div>
+        <h1>App Assistance</h1>
+      </div>
+    </section>
+
+    <main class="assistance-content">
+      <article class="assistance-copy">
+        <h2>SCHOOLDEEDS ON PARENT APP</h2>
+        <h3>How to LOG IN SCHOOLDEEDS PARENT APP?</h3>
+        <ol>
+          <li>Go to the Google Play Store or Apple App Store and search for “SchoolDeeds”.</li>
+          <li>Install and open the <a href="school-erp-software.html">Mobile App</a>.</li>
+          <li>Enter your Registered Mobile No. and Click on Submit Button.</li>
+          <li>You should receive an OTP on your registered mobile number via SMS.</li>
+          <li>Once you receive the OTP enter it in the provided field and Click on Submit Button. So now you can Access the App.</li>
+        </ol>
+        <p><strong>Note :</strong> This process is a one-time procedure.</p>
+        <p>Once logged in, you are welcomed with various Features &amp; information relating to Attendance, Homework, Gallery, News Board, Circulars, Datesheet, Fee details etc that are self Explanatory. Wish you to go through every links that are provided and explore more.</p>
+        <p><strong>NOTE* :</strong> Kindly update your <a href="school-erp-software.html">Mobile Apps</a> time to time to avoid difficulties during usage.</p>
+      </article>
+      <figure class="app-preview" aria-label="Illustration of the SchoolDeeds parent app">
+        <div class="app-phone">
+          <div class="app-screen">
+            <div class="app-status"><span>9:13</span><span>● ● ●</span></div>
+            <div class="app-school">≡ &nbsp; School Management<br />&nbsp;&nbsp;&nbsp;&nbsp;M.A.M. School</div>
+            <div class="app-welcome"><small>Welcome to your parent app</small><strong>Good Morning!</strong></div>
+            <div class="app-card">
+              <span class="app-card-label">Today's learning</span>
+              <div class="app-lesson"><small>ENGLISH · CLASS 5</small><strong>Meaning of activity</strong></div>
+            </div>
+            <div class="app-card">
+              <span class="app-card-label">Today's Updates</span>
+              <div class="app-stats">
+                <span><strong>430</strong>Attendance</span><span><strong>602</strong>Homework</span><span><strong>175</strong>Notices</span>
+                <span><strong>1656</strong>Activities</span><span><strong>25</strong>Events</span><span><strong>05</strong>Updates</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app-pie-card"><span>Monthly Statistics</span><div class="app-pie"></div></div>
+        <div class="app-overlay-card">
+          <strong>Overview</strong>
+          <div class="app-overlay-grid"><span><b>430</b>Attendance</span><span><b>602</b>Homework</span><span><b>175</b>Notices</span><span><b>1656</b>Activities</span><span><b>25</b>Events</span><span><b>05</b>Updates</span></div>
+        </div>
+      </figure>
+    </main>
+
+    <footer id="footer" class="bg-navy py-16 text-white">
+      <div class="container-page grid gap-12 md:grid-cols-2 xl:grid-cols-4">
+        <div><h3 class="font-['Poppins:SemiBold'] text-lg">Quick Links</h3><div class="mt-5 grid gap-3 text-sm text-white/60"><a href="index.html">School profile</a><a href="about.html">Why Choose us</a><a href="about.html">History of School</a><a href="leader.html">Our Trust</a></div></div>
+        <div><h3 class="font-['Poppins:SemiBold'] text-lg">Explore More</h3><div class="mt-5 grid gap-3 text-sm text-white/60"><a href="admission-rules.html">Admission Rules</a><a href="contact.html">Book List 2025-26</a><a href="contact.html">Fee Structure 2025-26</a><a href="our-syllabus.html">Our Syllabus</a><a href="app-assistance.html" aria-current="page">App Assistance</a></div></div>
+        <div><h3 class="font-['Poppins:SemiBold'] text-lg">Our Contacts</h3><div class="mt-5 grid gap-3 text-sm leading-relaxed text-white/60"><p>Address: Chandigarh Road Bondli – Samrala, Distt, Ludhiana, Punjab 141114</p><a href="tel:01628263853">Phone: 0162-8263853</a><a href="https://wa.me/918283822326">WhatsApp: 8283822326</a><a href="mailto:samrala.mam@gmail.com">Email: samrala.mam@gmail.com</a></div></div>
+        <div><h3 class="font-['Poppins:SemiBold'] text-lg">Subscribe Newsletter</h3><p class="mt-5 text-sm leading-relaxed text-white/60">Stay updated with the latest news, school announcements, and important updates.</p><form data-subscribe class="mt-6 flex rounded-lg bg-[#103462] p-1"><label for="footer-email" class="sr-only">Enter your Email</label><input id="footer-email" type="email" required placeholder="Enter your Email" class="min-w-0 flex-1 bg-transparent px-4 text-sm placeholder:text-white/50" /><button class="rounded-md bg-white px-5 py-3 text-sm text-navy">Subscribe</button></form><p data-form-message class="mt-3 text-sm text-gold-light" role="status"></p></div>
+      </div>
+      <div class="container-page mt-12 flex flex-col items-center justify-between gap-6 border-t border-white/15 pt-8 text-sm md:flex-row">
+        <p>© 2026 Max Arthur Macauliffe Public School</p>
+        <div class="flex gap-7"><a href="#" aria-label="Facebook"><img src="./public/assets/d0a3f.svg" alt="" class="size-5" /></a><a href="#" aria-label="X"><img src="./public/assets/4fdbd.svg" alt="" class="size-5" /></a><a href="#" aria-label="Instagram"><img src="./public/assets/19763.svg" alt="" class="size-5" /></a><a href="#" aria-label="LinkedIn"><img src="./public/assets/51592.svg" alt="" class="size-5" /></a></div>
+        <p>Samrala · Ludhiana · Punjab</p>
+      </div>
+    </footer>
+    <script src="./inner-pages.js"></script>
+  </body>
+</html>
