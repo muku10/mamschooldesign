@@ -45,7 +45,10 @@ function bindPageInteractions() {
   document.querySelectorAll("[data-subscribe]").forEach((form) => {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      form.querySelector("[data-form-message]").textContent = "Thank you for subscribing.";
+      const message =
+        form.querySelector("[data-form-message]") ||
+        form.parentElement.querySelector("[data-form-message]");
+      message.textContent = "Thank you for subscribing.";
       form.reset();
     });
   });

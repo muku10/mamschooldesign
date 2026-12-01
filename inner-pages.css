@@ -192,6 +192,52 @@ button {
   box-shadow: 0 8px 26px rgb(7 31 61 / 0.08);
   backdrop-filter: blur(14px);
 }
+.site-header > .border-b > .container-page {
+  column-gap: 14px;
+}
+.site-header > .border-b > .container-page > p {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.site-header > .border-b > .container-page > nav.desktop-only {
+  flex: 0 1 auto;
+  gap: clamp(8px, 1vw, 14px) !important;
+  white-space: nowrap;
+}
+.site-header > .border-b > .container-page > div.desktop-only {
+  flex: 0 0 auto;
+}
+@media (max-width: 1450px) {
+  .site-header > .border-b > .container-page > div.desktop-only.hidden {
+    display: none !important;
+  }
+  .site-header > .border-b > .container-page > nav.desktop-only {
+    gap: 6px !important;
+  }
+}
+@media (min-width: 821px) and (max-width: 1200px) {
+  .site-header > .border-b > .container-page > div.desktop-only:not(.hidden) {
+    display: none !important;
+  }
+  .site-header .header-main > nav.desktop-only,
+  .site-header .header-main > a.gold-button {
+    display: none !important;
+  }
+  .site-header .header-main > #menuButton {
+    display: flex !important;
+  }
+  .site-header > #mobileMenu:not(.hidden) {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 40;
+    display: block !important;
+    max-height: 70vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 26px rgb(7 31 61 / 0.12);
+  }
+}
 .site-header a,
 .site-header button {
   cursor: pointer;
